@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0b0e" />
+    <link rel="icon" href="data:," />
+    <title>GULF HEAT — San Reyes</title>
+    <script type="module" crossorigin src="/gulf-heat-play/assets/index-C3721dxB.js"></script>
+    <link rel="stylesheet" crossorigin href="/gulf-heat-play/assets/index-CdFHFJ-v.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game-canvas" aria-label="GULF HEAT game view"></canvas>
+      <div id="screen-flash"></div>
+
+      <!-- ===================== HUD ===================== -->
+      <section id="hud" class="hidden" aria-live="polite">
+        <div id="race-panel" class="hidden">
+          <div class="pos-block">
+            <span id="race-pos">1</span><span class="pos-meta"><span id="race-pos-suffix">ST</span><span id="race-pos-total">/4</span></span>
+          </div>
+          <div class="race-rows">
+            <div><label>LAP</label><b id="race-lap">1/3</b></div>
+            <div><label>TIME</label><b id="race-time">00:00.000</b></div>
+            <div><label>BEST</label><b id="race-best">--:--.---</b></div>
+          </div>
+        </div>
+        <ol id="standings" class="hidden"></ol>
+
+        <div id="banner"><div id="banner-text"></div><div id="banner-sub"></div></div>
+        <div id="prompt"></div>
+        <div id="radio-toast"></div>
+        <div id="wanted" class="hidden"><div id="wanted-stars"></div><div id="wanted-label">PURSUIT</div><div class="wanted-bar"><i id="wanted-fill"></i></div></div>
+
+        <div id="minimap-wrap"><canvas id="minimap"></canvas></div>
+
+        <div id="speedo">
+          <svg viewBox="0 0 120 120" class="tach" aria-hidden="true">
+            <path class="tach-bg" d="M 24.65 95.36 A 50 50 0 1 1 103.3 85" />
+            <path id="tach-red" class="tach-red" d="" />
+            <path id="tach-arc" class="tach-fg" d="" />
+          </svg>
+          <div class="spd-core">
+            <div id="spd-gear">1</div>
+            <div id="spd-value">000</div>
+            <div id="spd-unit">MPH</div>
+          </div>
+          <div id="shift-light"></div>
+          <div class="nitro"><span>N₂O</span><div class="nitro-track"><div id="nitro-fill"></div></div><em id="spd-trans">AUTO</em></div>
+        </div>
+      </section>
+
+      <!-- ===================== TITLE ===================== -->
+      <section id="screen-title" class="screen hidden">
+        <header class="mast">
+          <div class="issue">SAN REYES EDITION · VOL. 01 · NO. 1 · DUSK TILL DAWN</div>
+          <h1 class="logo">GULF<span>HEAT</span></h1>
+          <div class="issue-row"><span>THE UNDERGROUND RACING QUARTERLY OF THE GULF COAST</span></div>
+        </header>
+        <aside class="coverlines">
+          <p class="cl big"><b>SOUTHSIDE LOOP</b>3 laps. 4 cars. Zero permits.</p>
+          <p class="cl"><b>HEAT SEASON</b>Four crews. Eight races. One man owns the North Loop.</p>
+          <p class="cl"><b>WHO RUNS THE STREETS?</b>Southline · Iron Horses · Chrome Kings · Loop Runners · Redline</p>
+          <p class="cl small">PLUS: Why your RWD keeps swapping ends, and how to make it do it on purpose</p>
+          <div class="sticker">NEW<br />IN TOWN</div>
+        </aside>
+        <div class="card title-card">
+          <div class="tape"></div>
+          <div id="title-menu" class="menu"></div>
+          <div id="title-hint" class="menu-hint"></div>
+        </div>
+        <div class="barcode" aria-hidden="true"></div>
+        <footer class="title-foot"><span id="audio-note">CLICK OR PRESS ANY KEY FOR SOUND</span> · ↑↓ / D-PAD TO SELECT · ENTER / Ⓐ TO CONFIRM</footer>
+      </section>
+
+      <!-- ===================== PAUSE ===================== -->
+      <section id="screen-pause" class="screen dim hidden">
+        <div class="card side-card">
+          <div class="tape"></div>
+          <h2 class="stamp">PAUSED</h2>
+          <div id="pause-menu" class="menu"></div>
+          <div id="pause-hint" class="menu-hint"></div>
+        </div>
+      </section>
+
+      <!-- ===================== SETTINGS ===================== -->
+      <section id="screen-settings" class="screen dim hidden">
+        <div class="card settings-card">
+          <div class="tape"></div>
+          <h2 class="stamp">SETTINGS</h2>
+          <div id="settings-menu" class="menu scroll"></div>
+          <div id="settings-hint" class="menu-hint"></div>
+        </div>
+      </section>
+
+      <!-- ===================== GARAGE ===================== -->
+      <section id="screen-garage" class="screen garage hidden">
+        <div class="card garage-card">
+          <div class="tape"></div>
+          <h2 class="stamp">RUIZ AUTO</h2>
+          <div class="garage-sub">CUSTOM SHOP · SOUTHSIDE · SINCE 1987</div>
+          <div id="garage-menu" class="menu scroll"></div>
+          <div id="garage-hint" class="menu-hint"></div>
+        </div>
+      </section>
+
+      <!-- ===================== THE DRIVE INTO TOWN ===================== -->
+      <section id="intro" class="hidden">
+        <div class="intro-bar top"></div>
+        <div class="intro-bar bottom"></div>
+        <div id="intro-caption">
+          <div id="intro-kicker"></div>
+          <div id="intro-title"></div>
+          <div id="intro-sub"></div>
+        </div>
+        <div class="intro-skip"><b>ESC</b> SKIP</div>
+      </section>
+
+      <!-- ===================== CHARACTER CREATOR ===================== -->
+      <section id="screen-creator" class="screen garage hidden">
+        <div class="card garage-card">
+          <div class="tape"></div>
+          <h2 class="stamp">WHO ARE YOU?</h2>
+          <div class="garage-sub">NEW IN TOWN · SAN REYES</div>
+          <div id="creator-menu" class="menu scroll"></div>
+          <div id="creator-hint" class="menu-hint"></div>
+        </div>
+        <div class="creator-card">
+          <div id="creator-face"></div>
+          <div id="creator-name"></div>
+          <div class="creator-crew">NO CREW · YET</div>
+        </div>
+      </section>
+
+      <!-- ===================== CONTROLS ===================== -->
+      <section id="screen-controls" class="screen dim hidden">
+        <div class="card controls-card">
+          <div class="tape"></div>
+          <h2 class="stamp">CONTROLS</h2>
+          <table>
+            <thead><tr><th></th><th>KEYBOARD</th><th>CONTROLLER</th></tr></thead>
+            <tbody>
+              <tr><td>Throttle</td><td>W / ↑</td><td>RT</td></tr>
+              <tr><td>Brake / Reverse</td><td>S / ↓</td><td>LT</td></tr>
+              <tr><td>Steer</td><td>A D / ← →</td><td>Left stick</td></tr>
+              <tr><td>Handbrake</td><td>Space</td><td>Ⓐ</td></tr>
+              <tr><td>Nitrous</td><td>Shift</td><td>Ⓑ / Ⓧ</td></tr>
+              <tr><td>Shift up / down (manual)</td><td>E / Q</td><td>RB / LB</td></tr>
+              <tr><td>Toggle auto / manual</td><td>T</td><td>—</td></tr>
+              <tr><td>Change camera</td><td>C</td><td>Ⓨ</td></tr>
+              <tr><td>Look back</td><td>B</td><td>R3</td></tr>
+              <tr><td>Horn</td><td>H</td><td>L3</td></tr>
+              <tr><td>Reset car</td><td>R</td><td>View</td></tr>
+              <tr><td>Interact (start race at a beacon)</td><td>Enter</td><td>D-pad ↑</td></tr>
+              <tr><td>Radio station</td><td>, / .</td><td>D-pad ← →</td></tr>
+              <tr><td>Headlights</td><td>L</td><td>D-pad ↓</td></tr>
+              <tr><td>City map · waypoint / GPS</td><td>M</td><td>Pause → Map</td></tr>
+              <tr><td>Pause</td><td>Esc / P</td><td>Menu</td></tr>
+            </tbody>
+          </table>
+          <div class="menu-hint">Press Esc / Ⓑ to go back</div>
+        </div>
+      </section>
+
+      <!-- ===================== RESULTS ===================== -->
+      <section id="screen-results" class="screen dim hidden">
+        <div class="results-spread">
+          <div class="results-left">
+            <div id="results-place">1ST</div>
+            <h2 id="results-headline">YOU TOOK IT.</h2>
+            <p id="results-sub"></p>
+            <div id="results-reward"></div>
+          </div>
+          <div class="card results-card">
+            <div class="tape"></div>
+            <h3 id="results-title">SOUTHSIDE LOOP — OFFICIAL-ISH RESULTS</h3>
+            <div class="results-head"><span>#</span><span>DRIVER</span><span>TIME</span><span>BEST LAP</span><span>GAP</span></div>
+            <ol id="results-list"></ol>
+            <div id="results-menu" class="menu row"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== RACE LIST ===================== -->
+      <section id="screen-races" class="screen dim hidden">
+        <div class="card races-card">
+          <div class="tape"></div>
+          <h2 class="stamp">RACE LIST</h2>
+          <div id="races-stats"></div>
+          <div id="races-menu" class="menu scroll"></div>
+          <div id="races-hint" class="menu-hint"></div>
+        </div>
+      </section>
+
+      <div id="loading">
+        <div class="logo small">GULF<span>HEAT</span></div>
+        <div id="loading-msg">Loading…</div>
+      </div>
+    </main>
+  </body>
+</html>
