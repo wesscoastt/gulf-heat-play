@@ -1,0 +1,53 @@
+{
+  "generatedWith": "Treblo (vocals) + Suno (instrumentals)",
+  "stations": [
+    {
+      "id": "slow-lane",
+      "name": "SLOW LANE 88.1",
+      "tagline": "Chopped. Screwed. Southside.",
+      "color": "#a855f7",
+      "menu": false,
+      "tracks": []
+    },
+    {
+      "id": "southside-heat",
+      "name": "SOUTHSIDE HEAT 103.5",
+      "tagline": "Gulf Coast rap, then and now",
+      "color": "#ff5a1f",
+      "menu": false,
+      "tracks": []
+    },
+    {
+      "id": "iron-horse",
+      "name": "IRON HORSE 94.7",
+      "tagline": "Big blocks. Loud guitars.",
+      "color": "#ff2e2e",
+      "menu": false,
+      "tracks": []
+    },
+    {
+      "id": "loop-fm",
+      "name": "LOOP FM 99.9",
+      "tagline": "Drum & bass and electronic for the highway",
+      "color": "#22d3ee",
+      "menu": false,
+      "tracks": []
+    },
+    {
+      "id": "la-reyna",
+      "name": "LA REYNA 1340",
+      "tagline": "Cumbia, Tejano y más",
+      "color": "#3cff9e",
+      "menu": false,
+      "tracks": []
+    },
+    {
+      "id": "nightshift",
+      "name": "NIGHTSHIFT",
+      "tagline": "Menus and garage",
+      "color": "#ffd23f",
+      "menu": true,
+      "tracks": []
+    }
+  ]
+}
